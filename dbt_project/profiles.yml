@@ -1,0 +1,17 @@
+# =============================================================================
+# Profil dbt - Connexion PostgreSQL
+# Utilisé par défaut avec les variables d'environnement Docker
+# =============================================================================
+
+game_matches:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', 'localhost') }}"
+      port: "{{ env_var('DBT_PORT', 5432) | int }}"
+      user: "{{ env_var('DBT_USER', 'postgres') }}"
+      password: "{{ env_var('DBT_PASSWORD', 'postgres') }}"
+      dbname: "{{ env_var('DBT_DATABASE', 'game_matches') }}"
+      schema: dw
+      threads: 4

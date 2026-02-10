@@ -1,0 +1,13 @@
+# =============================================================================
+# Sources pour les tables brutes
+# =============================================================================
+
+version: 2
+
+sources:
+  - name: raw
+    database: game_matches
+    schema: raw
+    tables:
+      - name: matches
+      - name: participants

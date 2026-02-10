@@ -1,0 +1,30 @@
+# =============================================================================
+# Configuration dbt - Transformation des données brutes vers le modèle DW
+# =============================================================================
+
+name: 'game_matches'
+version: '1.0.0'
+config-version: 2
+
+profile: 'game_matches'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  game_matches:
+    staging:
+      +materialized: view
+      +schema: staging
+    dw:
+      +materialized: table
+      +schema: dw
