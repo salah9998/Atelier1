@@ -12,5 +12,6 @@ SELECT
     m.platform_id AS id_plateforme,
     m.game_date AS date_debut,
     m.game_duration AS duree_sec,
-    m.game_version
+    m.game_version,
+    m.queue_id
 FROM {{ ref('stg_matches') }} m

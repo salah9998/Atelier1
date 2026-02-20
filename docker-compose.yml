@@ -55,7 +55,7 @@ services:
     command: ["run"]
 
   # ---------------------------------------------------------------------------
-  # Visualisation (optionnelle - Atelier 3)
+  # Visualisation (Atelier 3)
   # Metabase se connecte à PostgreSQL pour créer des dashboards
   # Accès : http://localhost:3000
   # ---------------------------------------------------------------------------
@@ -63,8 +63,38 @@ services:
     image: metabase/metabase:latest
     container_name: metabase-viz
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     ports:
       - "3000:3000"
-    # Metabase utilise H2 par défaut pour ses métadonnées
-    # Pour se connecter aux données : ajouter PostgreSQL (host: postgres, db: game_matches) dans l'interface
+    environment:
+      # Metabase utilise H2 par défaut pour ses métadonnées (pas besoin de config)
+      MB_DB_TYPE: h2
+      MB_DB_FILE: /metabase-data/metabase.db
+    volumes:
+      - metabase-data:/metabase-data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # ---------------------------------------------------------------------------
+  # Centralisation des logs (Atelier 3)
+  # Dozzle : interface web légère pour visualiser les logs Docker
+  # Accès : http://localhost:8080
+  # ---------------------------------------------------------------------------
+  dozzle:
+    image: amir20/dozzle:latest
+    container_name: dozzle-logs
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    ports:
+      - "8080:8080"
+    environment:
+      DOZZLE_LEVEL: info
+      DOZZLE_TAILSIZE: 300
+
+volumes:
+  metabase-data:

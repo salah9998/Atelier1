@@ -28,3 +28,6 @@ models:
     dw:
       +materialized: table
       +schema: dw
+    star:
+      +materialized: table
+      +schema: star
